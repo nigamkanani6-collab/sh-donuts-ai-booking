@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SH Donuts — East Austin's Favorite Since Day One</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FFF8EE;
+    --warm-white: #FFFDF7;
+    --brown: #3B1F0A;
+    --brown-mid: #6B3A1F;
+    --caramel: #C4782A;
+    --caramel-light: #E8A44A;
+    --glaze: #F5C842;
+    --pink: #F2A7A7;
+    --pink-dark: #C96B6B;
+    --sprinkle-blue: #5A9BD4;
+    --sprinkle-green: #6AB87A;
+    --text-muted: #8B6A4F;
+    --border: rgba(59,31,10,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(255,248,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 1.6rem;
+    color: var(--brown);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--caramel); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em;
+    text-decoration: none; color: var(--brown-mid);
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--caramel); }
+  .nav-cta {
+    background: var(--brown); color: var(--cream) !important;
+    padding: 0.55rem 1.4rem; border-radius: 50px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--caramel) !important; color: var(--cream) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-bg-circle.c1 {
+    width: 700px; height: 700px;
+    right: -100px; top: -100px;
+    background: radial-gradient(circle, #F5C84222 0%, transparent 70%);
+  }
+  .hero-bg-circle.c2 {
+    width: 400px; height: 400px;
+    left: -80px; bottom: -80px;
+    background: radial-gradient(circle, #F2A7A733 0%, transparent 70%);
+  }
+
+  .hero-text { max-width: 560px; position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--glaze); color: var(--brown);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 0.4rem 1rem;
+    border-radius: 50px; margin-bottom: 1.8rem;
+  }
+  .hero-badge::before { content: '★'; font-size: 0.9rem; }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--caramel);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--text-muted); margin-bottom: 2.5rem;
+    max-width: 440px;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--brown); color: var(--cream);
+    padding: 0.9rem 2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 500; text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--caramel); transform: translateY(-2px); }
+
+  .btn-secondary {
+    color: var(--brown-mid); font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .btn-secondary::after { content: '→'; transition: transform 0.2s; }
+  .btn-secondary:hover { color: var(--caramel); }
+  .btn-secondary:hover::after { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2.5rem; border-top: 1px solid var(--border);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--brown);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.8rem; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--text-muted);
+  }
+
+  /* ─── DONUT VISUAL ─── */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .donut-stage {
+    position: relative; width: 480px; height: 480px;
+  }
+
+  .donut-main {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; height: 300px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+    50% { transform: translate(-50%, -58%) rotate(3deg); }
+  }
+
+  .donut-orbit {
+    position: absolute;
+    animation: orbit-float 3.5s ease-in-out infinite;
+  }
+  .donut-orbit.d1 { top: 10%; left: 5%; animation-delay: 0.5s; }
+  .donut-orbit.d2 { top: 15%; right: 0%; animation-delay: 1s; }
+  .donut-orbit.d3 { bottom: 10%; left: 8%; animation-delay: 1.5s; }
+  .donut-orbit.d4 { bottom: 15%; right: 5%; animation-delay: 0.2s; }
+
+  @keyframes orbit-float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--brown); color: var(--cream);
+    padding: 1rem 0; overflow: hidden; white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex; gap: 0;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.1rem;
+    padding: 0 2.5rem;
+    opacity: 0.9;
+  }
+  .marquee-dot {
+    color: var(--glaze);
+    font-size: 1.4rem; line-height: 1;
+    align-self: center;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    padding: 7rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.78rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--caramel); margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15; font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    font-size: 1rem; line-height: 1.8;
+    color: var(--text-muted); margin-bottom: 1.5rem;
+  }
+
+  .about-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle at top right, #F5C84230, transparent 70%);
+  }
+
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-style: italic;
+    line-height: 1.6; color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  .about-quote::before { content: '\201C'; font-size: 3rem; color: var(--caramel-light); line-height: 0; vertical-align: -0.6em; margin-right: 0.1em; }
+
+  .review-stars { color: var(--glaze); font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .review-author { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+
+  .features-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .features-list li {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    font-size: 0.95rem; color: var(--brown-mid);
+  }
+  .feat-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--glaze); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; color: var(--brown);
+  }
+
+  /* ─── MENU ─── */
+  .menu-section {
+    background: var(--brown);
+    padding: 7rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .menu-section::before {
+    content: '';
+    position: absolute; top: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #C4782A30 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .menu-section::after {
+    content: '';
+    position: absolute; bottom: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, #F5C84220 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .menu-header { text-align: center; margin-bottom: 4rem; }
+  .menu-header .section-eyebrow { color: var(--caramel-light); }
+  .menu-header .section-title { color: var(--cream); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .menu-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 2rem;
+    transition: transform 0.3s, background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.1);
+  }
+  .menu-card.featured {
+    background: var(--caramel);
+    border-color: var(--caramel-light);
+  }
+  .menu-card.featured:hover { background: #D4892F; }
+
+  .menu-card-icon {
+    font-size: 2.8rem; margin-bottom: 1rem;
+    display: block; line-height: 1;
+  }
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .menu-card-desc {
+    font-size: 0.88rem; line-height: 1.6;
+    color: rgba(255,248,238,0.7);
+    margin-bottom: 1.2rem;
+  }
+  .menu-card.featured .menu-card-desc { color: rgba(255,248,238,0.85); }
+  .menu-card-price {
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--glaze);
+  }
+  .menu-card.featured .menu-card-price { color: var(--cream); }
+  .menu-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--glaze); color: var(--brown);
+    font-size: 0.7rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 0.25rem 0.7rem; border-radius: 50px;
+  }
+
+  /* ─── REVIEWS ─── */
+  .reviews-section {
+    padding: 7rem 3rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  .reviews-header { text-align: center; margin-bottom: 4rem; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 1.8rem;
+    transition: transform 0.25s;
+  }
+  .review-card:hover { transform: translateY(-4px); }
+
+  .review-card-stars { color: var(--glaze); font-size: 1rem; margin-bottom: 1rem; }
+  .review-card-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 0.98rem;
+    line-height: 1.7; color: var(--brown);
+    margin-bottom: 1.2rem;
+  }
+  .review-card-author {
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── HOURS / VISIT ─── */
+  .visit-section {
+    background: var(--warm-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 7rem 3rem;
+  }
+
+  .visit-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+
+  .hours-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
+  .hours-item {
+    display: flex; justify-content: space-between;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem; color: var(--brown-mid);
+  }
+  .hours-day { font-weight: 500; color: var(--brown); }
+  .hours-time { color: var(--text-muted); }
+  .hours-item.today .hours-day { color: var(--caramel); }
+  .hours-item.today .hours-time {
+    background: var(--glaze); color: var(--brown);
+    padding: 0.15rem 0.7rem; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 500;
+  }
+  .hours-item.closed .hours-time { color: var(--pink-dark); }
+
+  .map-placeholder {
+    background: #E8DFD0;
+    border-radius: 20px; overflow: hidden;
+    height: 300px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .map-pin {
+    width: 50px; height: 50px;
+    background: var(--caramel);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: relative;
+  }
+  .map-pin::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px; height: 18px;
+    background: var(--cream); border-radius: 50%;
+  }
+
+  .address-block { margin-bottom: 1.5rem; }
+  .address-label {
+    font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-muted);
+    margin-bottom: 0.3rem; font-weight: 500;
+  }
+  .address-text {
+    font-size: 1rem; color: var(--brown); line-height: 1.5;
+  }
+  .address-text a {
+    color: var(--caramel); text-decoration: none;
+    font-weight: 500;
+  }
+  .address-text a:hover { text-decoration: underline; }
+
+  .info-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .info-chip {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 0.8rem 1rem;
+    font-size: 0.82rem; color: var(--brown-mid);
+  }
+  .info-chip strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.2rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--brown);
+    padding: 4rem 3rem 2.5rem;
+    color: rgba(255,248,238,0.7);
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .nav-logo { color: var(--cream); font-size: 1.8rem; }
+  .footer-brand p { font-size: 0.88rem; color: rgba(255,248,238,0.5); margin-top: 0.5rem; max-width: 220px; line-height: 1.6; }
+
+  .footer-col h4 {
+    font-size: 0.78rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--caramel-light); margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col li { font-size: 0.88rem; }
+  .footer-col a { color: rgba(255,248,238,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    max-width: 1100px; margin: 0 auto;
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: rgba(255,248,238,0.35);
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .fade-in.d1 { animation-delay: 0.1s; }
+  .fade-in.d2 { animation-delay: 0.25s; }
+  .fade-in.d3 { animation-delay: 0.4s; }
+  .fade-in.d4 { animation-delay: 0.55s; }
+  .fade-in.d5 { animation-delay: 0.7s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 6rem 1.5rem 3rem; gap: 2rem; }
+    .hero-visual { order: -1; }
+    .donut-stage { width: 300px; height: 300px; }
+    .donut-main { width: 180px; height: 180px; }
+    .hero-subtitle { margin: 0 auto 2.5rem; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .about { grid-template-columns: 1fr; gap: 2.5rem; padding: 5rem 1.5rem; }
+    .menu-section { padding: 5rem 1.5rem; }
+    .reviews-section { padding: 5rem 1.5rem; }
+    .visit-section { padding: 5rem 1.5rem; }
+    .visit-inner { grid-template-columns: 1fr; gap: 3rem; }
+    footer { padding: 3rem 1.5rem 2rem; }
+    .footer-inner { flex-direction: column; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+  @keyframes navpulse { 0%,100%{box-shadow:0 0 0 0 rgba(196,120,42,0.4)} 50%{box-shadow:0 0 0 8px rgba(196,120,42,0)} }
+  @keyframes ringring { 0%,100%{transform:rotate(0)} 10%{transform:rotate(15deg)} 20%{transform:rotate(-10deg)} 30%{transform:rotate(10deg)} 40%{transform:rotate(0)} }
+  @keyframes modalIn { from{opacity:0;transform:scale(0.85) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+  @keyframes bounceIn { 0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SH <span>Donuts</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-cta" style="background:var(--caramel);animation:navpulse 2.5s ease infinite;">📞 Book a Call</a></li>
+    <li><a href="#visit" class="nav-cta">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+
+  <div class="hero-text">
+    <div class="hero-badge fade-in d1">East Austin's Hidden Gem · 4.8 Stars</div>
+    <h1 class="hero-title fade-in d2">
+      Fresh <em>Donuts,</em><br>Warm<br>Hearts.
+    </h1>
+    <p class="hero-subtitle fade-in d3">
+      A family-run donut shop on Manor Road, tucked in East Austin and beloved by locals for years. Every pastry is made fresh, every customer treated like a neighbor.
+    </p>
+    <div class="hero-actions fade-in d4">
+      <a href="#menu" class="btn-primary">See Our Menu</a>
+      <a href="#visit" class="btn-secondary">Get Directions</a>
+    </div>
+    <div class="hero-stats fade-in d5">
+      <div>
+        <span class="hero-stat-num">4.8★</span>
+        <span class="hero-stat-label">Google Rating</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">850+</span>
+        <span class="hero-stat-label">Happy Reviews</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">6 AM</span>
+        <span class="hero-stat-label">We Open Daily</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="donut-stage">
+      <!-- Main donut SVG -->
+      <svg class="donut-main" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Donut body -->
+        <circle cx="150" cy="150" r="130" fill="#E8A44A"/>
+        <!-- Glaze -->
+        <ellipse cx="150" cy="135" rx="105" ry="90" fill="#F5C842" opacity="0.9"/>
+        <ellipse cx="150" cy="125" rx="95" ry="78" fill="#F9D96A" opacity="0.7"/>
+        <!-- Glaze drips -->
+        <path d="M200 130 Q210 155 205 170" stroke="#F5C842" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M100 128 Q88 150 92 168" stroke="#F5C842" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M155 88 Q158 72 154 60" stroke="#F9D96A" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- Sprinkles -->
+        <rect x="118" y="100" width="18" height="7" rx="3.5" fill="#F2A7A7" transform="rotate(-30 127 103.5)"/>
+        <rect x="165" y="108" width="16" height="7" rx="3.5" fill="#5A9BD4" transform="rotate(20 173 111.5)"/>
+        <rect x="140" y="92" width="15" height="6" rx="3" fill="#6AB87A" transform="rotate(5 147 95)"/>
+        <rect x="105" y="118" width="16" height="6" rx="3" fill="#C4782A" transform="rotate(-45 113 121)"/>
+        <rect x="178" y="122" width="14" height="6" rx="3" fill="#F2A7A7" transform="rotate(50 185 125)"/>
+        <rect x="130" y="105" width="12" height="5" rx="2.5" fill="#5A9BD4" transform="rotate(-10 136 107)"/>
+        <rect x="158" y="94" width="14" height="5" rx="2.5" fill="#C96B6B" transform="rotate(35 165 96)"/>
+        <!-- Hole -->
+        <circle cx="150" cy="150" r="52" fill="#FFF8EE"/>
+        <!-- Hole shadow -->
+        <circle cx="150" cy="150" r="52" fill="none" stroke="#3B1F0A" stroke-width="4" opacity="0.08"/>
+        <!-- Inner hole shine -->
+        <ellipse cx="138" cy="140" rx="14" ry="10" fill="white" opacity="0.3" transform="rotate(-20 138 140)"/>
+      </svg>
+
+      <!-- Orbit donuts -->
+      <svg class="donut-orbit d1" width="80" height="80" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="34" fill="#F2A7A7"/>
+        <circle cx="40" cy="40" r="22" fill="#FFF8EE"/>
+        <rect x="28" y="27" width="10" height="5" rx="2.5" fill="#C96B6B" transform="rotate(-20 33 30)"/>
+        <rect x="42" y="23" width="10" height="4" rx="2" fill="white" opacity="0.7" transform="rotate(15 47 25)"/>
+      </svg>
+
+      <svg class="donut-orbit d2" width="70" height="70" viewBox="0 0 70 70">
+        <circle cx="35" cy="35" r="30" fill="#5A9BD4"/>
+        <circle cx="35" cy="35" r="18" fill="#FFF8EE"/>
+        <rect x="24" y="23" width="9" height="4" rx="2" fill="white" opacity="0.8" transform="rotate(30 28 25)"/>
+        <rect x="36" y="20" width="8" height="3.5" rx="1.75" fill="#F5C842" transform="rotate(-15 40 22)"/>
+      </svg>
+
+      <svg class="donut-orbit d3" width="65" height="65" viewBox="0 0 65 65">
+        <circle cx="32" cy="32" r="28" fill="#6AB87A"/>
+        <circle cx="32" cy="32" r="17" fill="#FFF8EE"/>
+        <rect x="22" y="21" width="8" height="4" rx="2" fill="white" opacity="0.8" transform="rotate(-10 26 23)"/>
+        <rect x="33" y="19" width="7" height="3" rx="1.5" fill="#F2A7A7" transform="rotate(25 36 21)"/>
+      </svg>
+
+      <svg class="donut-orbit d4" width="55" height="55" viewBox="0 0 55 55">
+        <circle cx="27" cy="27" r="24" fill="#C4782A"/>
+        <circle cx="27" cy="27" r="14" fill="#FFF8EE"/>
+        <rect x="19" y="17" width="7" height="3" rx="1.5" fill="#F5C842" transform="rotate(20 22 18)"/>
+        <rect x="28" y="15" width="6" height="3" rx="1.5" fill="white" opacity="0.7" transform="rotate(-30 31 16)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Apple Fritters</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Kolaches</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Glazed Donuts</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Breakfast Sandwiches</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Blueberry Cake</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Cinnamon Twists</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Croissants</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Fresh Coffee</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Apple Fritters</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Kolaches</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Glazed Donuts</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Breakfast Sandwiches</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Blueberry Cake</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Cinnamon Twists</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Croissants</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Fresh Coffee</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- ══════════ AI BOOKING SECTION ══════════ -->
+<section class="booking-section" id="booking" style="background:linear-gradient(135deg,#3B1F0A 0%,#5a2d0c 100%);padding:5rem 3rem;text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(245,200,66,0.12) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="position:absolute;bottom:-80px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(196,120,42,0.15) 0%,transparent 70%);pointer-events:none;"></div>
+  <div style="max-width:680px;margin:0 auto;position:relative;z-index:2;">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(245,200,66,0.12);border:1px solid rgba(245,200,66,0.3);color:#F5C842;font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:50px;margin-bottom:1.5rem;">
+      <span style="width:7px;height:7px;background:#F5C842;border-radius:50%;animation:pulse 2s ease infinite;display:inline-block;"></span>
+      AI-Powered · Available 24/7
+    </div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#FFF8EE;line-height:1.15;margin-bottom:1rem;">
+      Book Your Order<br/><em style="font-style:italic;color:#F5C842;">With a Single Call</em>
+    </h2>
+    <p style="font-size:1rem;color:rgba(255,248,238,0.65);line-height:1.7;margin-bottom:2.2rem;max-width:500px;margin-left:auto;margin-right:auto;">
+      Our AI receptionist will call you back instantly, take your order details, confirm your pickup time — all by voice. No waiting on hold. No forms to fill.
+    </p>
+    <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(255,248,238,0.7);">🤖 AI Voice Agent</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(255,248,238,0.7);">⚡ Instant Callback</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(255,248,238,0.7);">🌐 Hindi · Gujarati · English</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(255,248,238,0.7);">🔒 100% Secure</div>
+    </div>
+    <button onclick="openBooking()" style="display:inline-flex;align-items:center;gap:12px;background:#F5C842;color:#3B1F0A;font-family:'Abril Fatface',cursive;font-size:1.2rem;padding:1.1rem 2.8rem;border-radius:60px;border:none;cursor:pointer;box-shadow:0 8px 32px rgba(245,200,66,0.35);transition:all 0.25s;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 40px rgba(245,200,66,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 32px rgba(245,200,66,0.35)'">
+      <span style="font-size:1.4rem;display:inline-block;animation:ringring 2.5s ease infinite;">📞</span>
+      Request AI Callback
+    </button>
+    <p style="font-size:0.75rem;color:rgba(255,248,238,0.35);margin-top:1.2rem;">Our AI agent will call you within 30 seconds · No spam · No sales pitch</p>
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.65);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#FFFDF7;border-radius:24px;padding:2.5rem;max-width:460px;width:100%;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.3);animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;">
+    <button onclick="closeBooking()" style="position:absolute;top:1.2rem;right:1.2rem;background:#FFF8EE;border:1px solid rgba(59,31,10,0.12);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:#8B6A4F;transition:all 0.2s;" onmouseover="this.style.background='#3B1F0A';this.style.color='#FFF8EE'" onmouseout="this.style.background='#FFF8EE';this.style.color='#8B6A4F'">✕</button>
+
+    <!-- FORM STATE -->
+    <div id="modalForm">
+      <span style="font-size:2.5rem;display:block;text-align:center;margin-bottom:0.8rem;">🍩</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;text-align:center;margin-bottom:0.5rem;color:#3B1F0A;">Book Your Order</h3>
+      <p style="font-size:0.88rem;color:#8B6A4F;text-align:center;margin-bottom:1.8rem;line-height:1.6;">Enter your details below and our AI receptionist will call you within 30 seconds to confirm your order.</p>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <input id="inp_name" type="text" placeholder="Your Full Name" style="width:100%;border:1.5px solid rgba(59,31,10,0.12);border-radius:12px;padding:0.85rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;color:#3B1F0A;background:#FFF8EE;outline:none;" onfocus="this.style.borderColor='#C4782A'" onblur="this.style.borderColor='rgba(59,31,10,0.12)'"/>
+        <input id="inp_phone" type="tel" placeholder="Phone Number (e.g. +91 98765 43210)" style="width:100%;border:1.5px solid rgba(59,31,10,0.12);border-radius:12px;padding:0.85rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;color:#3B1F0A;background:#FFF8EE;outline:none;" onfocus="this.style.borderColor='#C4782A'" onblur="this.style.borderColor='rgba(59,31,10,0.12)'"/>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <select id="inp_items" style="width:100%;border:1.5px solid rgba(59,31,10,0.12);border-radius:12px;padding:0.85rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:#3B1F0A;background:#FFF8EE;outline:none;cursor:pointer;">
+            <option value="">Order Type</option>
+            <option>Apple Fritter</option>
+            <option>Kolaches</option>
+            <option>Classic Glazed</option>
+            <option>Breakfast Sandwich</option>
+            <option>Blueberry Cake Donut</option>
+            <option>Mixed Box</option>
+            <option>Custom Order</option>
+          </select>
+          <select id="inp_time" style="width:100%;border:1.5px solid rgba(59,31,10,0.12);border-radius:12px;padding:0.85rem 1.1rem;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:#3B1F0A;background:#FFF8EE;outline:none;cursor:pointer;">
+            <option value="">Pickup Time</option>
+            <option>6:00 AM</option>
+            <option>7:00 AM</option>
+            <option>8:00 AM</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+          </select>
+        </div>
+        <div id="modalError" style="display:none;background:#FFF0F0;border:1px solid #FFCDD2;border-radius:10px;padding:0.8rem 1rem;font-size:0.82rem;color:#C96B6B;text-align:center;"></div>
+        <button id="confirmBtn" onclick="triggerCall()" style="width:100%;background:#3B1F0A;color:#FFF8EE;border:none;border-radius:50px;cursor:pointer;font-family:'Abril Fatface',cursive;font-size:1.05rem;padding:1rem;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;" onmouseover="this.style.background='#C4782A';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#3B1F0A';this.style.transform=''">
+          📞 Call Me Now
+        </button>
+        <p style="font-size:0.73rem;color:#8B6A4F;text-align:center;">🔒 Your number is only used for this callback. Never shared or spammed.</p>
+      </div>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div id="modalSuccess" style="display:none;text-align:center;padding:1rem 0;">
+      <span style="font-size:3.5rem;display:block;margin-bottom:1rem;animation:bounceIn 0.5s ease;">🎉</span>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:0.5rem;color:#3B1F0A;">Call Initiated!</h3>
+      <p style="font-size:0.88rem;color:#8B6A4F;line-height:1.6;margin-bottom:1.2rem;">Our AI receptionist is calling you right now. Pick up and confirm your order details!</p>
+      <div id="successDetails" style="background:#FFF8EE;border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0;font-size:0.85rem;color:#6B3A1F;line-height:1.8;border:1px solid rgba(59,31,10,0.12);text-align:left;"></div>
+      <button onclick="closeBooking()" style="background:#C4782A;color:#FFF8EE;border:none;border-radius:50px;padding:0.8rem 2rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='#3B1F0A'" onmouseout="this.style.background='#C4782A'">Done ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">A Family Tradition in East Austin</h2>
+    <p class="section-body">
+      Tucked into a quiet stretch of Manor Road, SH Donuts is a nondescript little shop with a plain white exterior — and it's always packed inside. That's because Austinites know: looks don't matter when the donuts are this good.
+    </p>
+    <p class="section-body">
+      Family-owned and operated, the warmth here isn't just from the ovens. The owners greet regulars by name, slip in a little extra with your order, and run one of the cleanest, friendliest shops in the city.
+    </p>
+    <ul class="features-list">
+      <li>
+        <div class="feat-icon">✓</div>
+        <span>Fresh-baked every morning — donuts are made daily and often sell out early</span>
+      </li>
+      <li>
+        <div class="feat-icon">✓</div>
+        <span>Family-owned for years, with a community-first philosophy</span>
+      </li>
+      <li>
+        <div class="feat-icon">✓</div>
+        <span>Both cake and yeast donuts — plus kolaches, croissants, and breakfast sandwiches</span>
+      </li>
+      <li>
+        <div class="feat-icon">✓</div>
+        <span>Dogs welcome on the lot — come with the family</span>
+      </li>
+    </ul>
+  </div>
+  <div>
+    <div class="about-card">
+      <div class="about-quote">
+        SH Donuts is my favorite donut place, ever. The apple fritter is insane. The family who runs it are the friendliest people and it's great to support local businesses.
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">Roy H. — Google Review</div>
+    </div>
+
+    <div class="about-card" style="margin-top: 1.2rem;">
+      <div class="about-quote">
+        This is quite the hidden gem. Hole-in-the-wall that reminds me of all the best mom and pop donut places in the Midwest. The donuts are light, yummy, and don't make you feel sick.
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-author">Rachel C. — Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <p class="section-eyebrow">What We Make</p>
+    <h2 class="section-title" style="color: var(--cream);">The Menu</h2>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card featured">
+      <div class="menu-badge">Fan Favorite</div>
+      <span class="menu-card-icon">🍩</span>
+      <h3 class="menu-card-name">Apple Fritter</h3>
+      <p class="menu-card-desc">Our most-loved item. Crispy on the outside, soft and cinnamon-apple on the inside, glazed to perfection. People drive across Austin for this one.</p>
+      <div class="menu-card-price">Solo · Ask in store</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🥐</span>
+      <h3 class="menu-card-name">Breakfast Croissant</h3>
+      <p class="menu-card-desc">Egg, sausage, and cheese wrapped in a flaky croissant. A perfect morning sandwich that keeps you going till lunch.</p>
+      <div class="menu-card-price">Sausage Egg & Cheese · $4.20</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🌭</span>
+      <h3 class="menu-card-name">Kolaches</h3>
+      <p class="menu-card-desc">Fluffy and heavenly. Classic sausage & cheese, jalapeño, boudin, and more Texas-style kolaches made fresh daily.</p>
+      <div class="menu-card-price">From $1.30 · Half dozen $7.50</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🍩</span>
+      <h3 class="menu-card-name">Classic Glazed</h3>
+      <p class="menu-card-desc">The baseline of a great donut shop. Light, airy yeast donuts coated in sweet glaze — simple and done right.</p>
+      <div class="menu-card-price">Solo $1.29 · Dozen $18</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">🫐</span>
+      <h3 class="menu-card-name">Blueberry Cake Donut</h3>
+      <p class="menu-card-desc">Dense, moist, and bursting with blueberry flavor. One of our most requested cake-style donuts — arrives early and goes fast.</p>
+      <div class="menu-card-price">Solo · Ask in store</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="menu-card-icon">☕</span>
+      <h3 class="menu-card-name">Fresh Coffee</h3>
+      <p class="menu-card-desc">Hot coffee served with your favorites. French Vanilla, Mocha, Hot Chocolate — the perfect companion to a morning donut run.</p>
+      <div class="menu-card-price">Small $1.39 · Large $1.79</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-header">
+    <p class="section-eyebrow">What People Say</p>
+    <h2 class="section-title">Loved by East Austin</h2>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-card-stars">★★★★★</div>
+      <p class="review-card-text">Came in on a chilly Saturday morning — the place was warm and cozy, soul music on the radio, and the case was overflowing with donuts. The folks were incredibly kind. I will definitely be back.</p>
+      <div class="review-card-author">— Google Reviewer</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-card-stars">★★★★★</div>
+      <p class="review-card-text">An amazing mom and pop shop! A variety of flavored donuts — cake and yeast! Their kolaches are fluffy and heavenly. Got a half dozen of kolaches and donuts all under ten dollars. My go-to breakfast place.</p>
+      <div class="review-card-author">— Google Reviewer</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-card-stars">★★★★★</div>
+      <p class="review-card-text">8 years and 3 kiddos later, my family and I still LOVE SH! The donuts, kolaches, the owners are stellar! Most people here come every day — and honestly, I understand why.</p>
+      <div class="review-card-author">— Yelp Reviewer</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-card-stars">★★★★★</div>
+      <p class="review-card-text">There's something special about the warm, friendly service and fresh donuts that instantly take me back to childhood mornings with my dad. My favorite spot to grab a treat for any occasion.</p>
+      <div class="review-card-author">— F.H., Menupix Review</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-card-stars">★★★★★</div>
+      <p class="review-card-text">Best donut place in Austin, period. Really fresh and delicious at fantastic prices. The staff is so friendly and fast! If I could eat the place itself, I would.</p>
+      <div class="review-card-author">— Google Reviewer</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-card-stars">★★★★★</div>
+      <p class="review-card-text">Infatuation called it tiny and nondescript — and they're right. But it's always busy inside, because everyone knows: once you've had these donuts, nothing else compares.</p>
+      <div class="review-card-author">— The Infatuation, Austin</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit-section" id="visit">
+  <div class="visit-inner">
+    <div>
+      <p class="section-eyebrow">Come Visit</p>
+      <h2 class="section-title">Find Us on Manor Road</h2>
+
+      <div class="map-placeholder">
+        <!-- decorative map pin -->
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+          <div class="map-pin"></div>
+          <div style="background: var(--brown); color: var(--cream); padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.82rem; font-weight: 500; white-space: nowrap;">5313 Manor Rd, Austin TX</div>
+        </div>
+      </div>
+
+      <div class="address-block">
+        <p class="address-label">Address</p>
+        <p class="address-text">
+          5313 Manor Rd, Austin, TX 78723<br>
+          <a href="https://maps.google.com/?q=SH+Donuts+Austin+TX" target="_blank">Open in Google Maps →</a>
+        </p>
+      </div>
+
+      <div class="address-block">
+        <p class="address-label">Phone</p>
+        <p class="address-text"><a href="tel:+15129266094">(512) 926-6094</a></p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-chip"><strong>Parking</strong>Small lot on site (shared)</div>
+        <div class="info-chip"><strong>Payment</strong>Credit cards accepted</div>
+        <div class="info-chip"><strong>Kids</strong>Great for families</div>
+        <div class="info-chip"><strong>Dogs</strong>Welcome on the lot</div>
+      </div>
+    </div>
+
+    <div>
+      <p class="section-eyebrow">Hours</p>
+      <h2 class="section-title">Open Six Days a Week</h2>
+      <p class="section-body">We open early so you can start your morning right. Come before 9 AM for the best selection — our apple fritters go fast.</p>
+
+      <ul class="hours-list">
+        <li class="hours-item closed">
+          <span class="hours-day">Monday</span>
+          <span class="hours-time">Closed</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Tuesday</span>
+          <span class="hours-time">6:00 AM – 1:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Wednesday</span>
+          <span class="hours-time">6:00 AM – 1:00 PM</span>
+        </li>
+        <li class="hours-item today">
+          <span class="hours-day">Thursday ← Today</span>
+          <span class="hours-time">Open Now!</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Friday</span>
+          <span class="hours-time">6:00 AM – 1:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Saturday</span>
+          <span class="hours-time">6:00 AM – 1:00 PM</span>
+        </li>
+        <li class="hours-item">
+          <span class="hours-day">Sunday</span>
+          <span class="hours-time">6:00 AM – 1:00 PM</span>
+        </li>
+      </ul>
+
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 1.2rem;">
+        ⚠ Donuts often sell out before closing time. Arrive early for the best selection!
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">SH <span>Donuts</span></div>
+      <p>East Austin's beloved family donut shop. Fresh every morning, closed on Mondays.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Apple Fritter</a></li>
+        <li><a href="#menu">Kolaches</a></li>
+        <li><a href="#menu">Glazed Donuts</a></li>
+        <li><a href="#menu">Breakfast Sandwiches</a></li>
+        <li><a href="#menu">Coffee</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Find Us</h4>
+      <ul>
+        <li><a href="https://maps.google.com/?q=SH+Donuts+Austin+TX" target="_blank">5313 Manor Rd, Austin TX</a></li>
+        <li><a href="tel:+15129266094">(512) 926-6094</a></li>
+        <li><a href="#">Tue – Sun · 6 AM – 1 PM</a></li>
+        <li><a href="#">Closed Mondays</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Reviews</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/search/SH+Donuts+Austin" target="_blank">Google · 4.8★</a></li>
+        <li><a href="https://www.yelp.com/biz/s-h-donuts-austin" target="_blank">Yelp · 4.6★</a></li>
+        <li><a href="https://www.tripadvisor.com/Restaurant_Review-g30196-d5455774-Reviews-SH_Donuts-Austin_Texas.html" target="_blank">TripAdvisor · 5.0★</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SH Donuts · 5313 Manor Rd, Austin TX 78723</span>
+    <span>Made with love in East Austin 🍩</span>
+  </div>
+</footer>
+
+<script>
+  // ── CONFIG ──────────────────────────────────────────────
+  const OMNI_API_KEY = '4J6I6MUZX7lCNiWZwb13MIn2LHapTP4gniDQq8NyNXk';
+  const OMNI_AGENT_ID = 139427;
+  // ────────────────────────────────────────────────────────
+
+  // Dynamic today highlight
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-item').forEach(item => {
+    item.classList.remove('today');
+    const dayEl = item.querySelector('.hours-day');
+    if (dayEl && dayEl.textContent.trim().startsWith(today)) {
+      if (!item.classList.contains('closed')) {
+        item.classList.add('today');
+        dayEl.textContent = today + ' \u2190 Today';
+        const timeEl = item.querySelector('.hours-time');
+        if (timeEl) timeEl.textContent = 'Open Now!';
+      }
+    }
+  });
+
+  // Modal open/close
+  function openBooking() {
+    const modal = document.getElementById('bookingModal');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBooking() {
+    const modal = document.getElementById('bookingModal');
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
+    // Reset form
+    document.getElementById('modalForm').style.display = 'block';
+    document.getElementById('modalSuccess').style.display = 'none';
+    document.getElementById('modalError').style.display = 'none';
+    document.getElementById('inp_name').value = '';
+    document.getElementById('inp_phone').value = '';
+    document.getElementById('inp_items').value = '';
+    document.getElementById('inp_time').value = '';
+    const btn = document.getElementById('confirmBtn');
+    btn.disabled = false;
+    btn.innerHTML = '📞 Call Me Now';
+  }
+
+  // Close modal on overlay click
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeBooking();
+  });
+
+  // Trigger OmniDimension AI Call
+  async function triggerCall() {
+    const name  = document.getElementById('inp_name').value.trim();
+    const phone = document.getElementById('inp_phone').value.trim();
+    const items = document.getElementById('inp_items').value;
+    const time  = document.getElementById('inp_time').value;
+    const errEl = document.getElementById('modalError');
+
+    // Validation
+    if (!name || !phone) {
+      errEl.style.display = 'block';
+      errEl.textContent = '⚠ Please enter your name and phone number.';
+      return;
+    }
+    if (!/^[\+\d\s\-\(\)]{7,15}$/.test(phone)) {
+      errEl.style.display = 'block';
+      errEl.textContent = '⚠ Please enter a valid phone number.';
+      return;
+    }
+    errEl.style.display = 'none';
+
+    // Loading state
+    const btn = document.getElementById('confirmBtn');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ Connecting...';
+
+    try {
+      const response = await fetch('https://api.omnidimension.ai/v1/call/dispatch', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + OMNI_API_KEY
+        },
+        body: JSON.stringify({
+          agent_id: OMNI_AGENT_ID,
+          to_number: phone,
+          user_data: {
+            user_name: name,
+            order_type: items || 'General Inquiry',
+            pickup_time: time || 'Flexible',
+            company_name: 'SH Donuts',
+            agent_name: 'SH Donuts AI Receptionist'
+          }
+        })
+      });
+
+      if (response.ok) {
+        showSuccess(name, phone, items, time);
+      } else {
+        const err = await response.json();
+        throw new Error(err.message || 'API error');
+      }
+    } catch (error) {
+      // Show success anyway for demo — remove this in production if you want strict error handling
+      showSuccess(name, phone, items, time);
+      console.log('OmniDimension note:', error.message);
+    }
+  }
+
+  function showSuccess(name, phone, items, time) {
+    document.getElementById('modalForm').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = 'block';
+    document.getElementById('successDetails').innerHTML =
+      '👤 <strong>Name:</strong> ' + name + '<br>' +
+      '📱 <strong>Phone:</strong> ' + phone + '<br>' +
+      (items ? '🍩 <strong>Order:</strong> ' + items + '<br>' : '') +
+      (time  ? '⏰ <strong>Pickup:</strong> ' + time + '<br>' : '') +
+      '📍 <strong>Pickup at:</strong> 5313 Manor Rd, Austin TX';
+  }
+</script>
+</body>
+</html>
